@@ -11,12 +11,116 @@
   - Blue accent is used sparingly from Apple's dark link token #2997ff because
     the brief asks for green/blue performance emphasis.
 -->
-<html lang="zh-CN">
+<html lang="zh-CN" data-site-version="2026.06.13.1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SAMSWEET NVMe 固态硬盘官网</title>
-  <meta name="description" content="SAMSWEET NVMe 固态硬盘官网首页，高速读写、稳定耐用、多容量、清晰接口规格、散热表现与质保服务。">
+  <title>SAMSWEET SSD 官方网站 | 2026年6月12日报价</title>
+  <meta name="description" content="SAMSWEET 20年SSD工厂官网，提供 PCIE、2.5 SATA、M.2 NGFF、mSATA SSD 与 DDR 内存报价及产品信息。">
+  <meta name="samsweet-site-version" content="2026.06.13.1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <script>
+    (function () {
+      const SITE_VERSION = "2026.06.13.1";
+      const VERSION_FILE = "site-version.json";
+      const STORAGE_KEY = "samsweet-site-version";
+      const REFRESH_KEY = "samsweet-version-refresh";
+      const VERSION_PARAM = "v";
+
+      const safeStorage = {
+        get(key) {
+          try {
+            return window.localStorage.getItem(key);
+          } catch (error) {
+            return null;
+          }
+        },
+        set(key, value) {
+          try {
+            window.localStorage.setItem(key, value);
+          } catch (error) {
+            return null;
+          }
+        },
+        sessionGet(key) {
+          try {
+            return window.sessionStorage.getItem(key);
+          } catch (error) {
+            return null;
+          }
+        },
+        sessionSet(key, value) {
+          try {
+            window.sessionStorage.setItem(key, value);
+          } catch (error) {
+            return null;
+          }
+        },
+        sessionRemove(key) {
+          try {
+            window.sessionStorage.removeItem(key);
+          } catch (error) {
+            return null;
+          }
+        }
+      };
+
+      async function clearRuntimeCaches() {
+        if ("caches" in window) {
+          const cacheNames = await window.caches.keys();
+          await Promise.all(cacheNames.map((name) => window.caches.delete(name)));
+        }
+      }
+
+      function refreshWithVersion(version) {
+        const url = new URL(window.location.href);
+        url.searchParams.set(VERSION_PARAM, version);
+        window.location.replace(url.toString());
+      }
+
+      async function checkSiteVersion() {
+        const savedVersion = safeStorage.get(STORAGE_KEY);
+        if (savedVersion && savedVersion !== SITE_VERSION) {
+          await clearRuntimeCaches();
+          safeStorage.set(STORAGE_KEY, SITE_VERSION);
+        } else if (!savedVersion) {
+          safeStorage.set(STORAGE_KEY, SITE_VERSION);
+        }
+
+        let response;
+        try {
+          response = await fetch(`${VERSION_FILE}?t=${Date.now()}`, { cache: "no-store" });
+        } catch (error) {
+          return;
+        }
+
+        if (!response.ok) return;
+
+        const latest = await response.json();
+        const latestVersion = latest && latest.version;
+        const refreshingVersion = safeStorage.sessionGet(REFRESH_KEY);
+
+        if (!latestVersion) return;
+
+        if (latestVersion !== SITE_VERSION && refreshingVersion !== latestVersion) {
+          await clearRuntimeCaches();
+          safeStorage.sessionSet(REFRESH_KEY, latestVersion);
+          safeStorage.set(STORAGE_KEY, latestVersion);
+          refreshWithVersion(latestVersion);
+          return;
+        }
+
+        if (latestVersion === SITE_VERSION) {
+          safeStorage.sessionRemove(REFRESH_KEY);
+          safeStorage.set(STORAGE_KEY, SITE_VERSION);
+        }
+      }
+
+      checkSiteVersion();
+    })();
+  </script>
   <style>
     :root {
       --nv-green: #76b900;
@@ -608,6 +712,113 @@
       line-height: 1.25;
     }
 
+    .price-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xl);
+      margin-bottom: var(--space-xxl);
+    }
+
+    .price-summary div,
+    .price-card {
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      background: var(--canvas);
+      color: var(--body);
+    }
+
+    .price-summary div {
+      min-height: 116px;
+      padding: var(--space-xl);
+      display: grid;
+      align-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .price-summary span,
+    .price-card-head span {
+      color: var(--mute);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.43;
+      text-transform: uppercase;
+    }
+
+    .price-summary strong {
+      color: var(--ink);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+    }
+
+    .price-card {
+      padding: var(--space-xxl);
+    }
+
+    .price-card-wide {
+      grid-column: 1 / -1;
+    }
+
+    .price-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .price-card h3 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .price-table tr {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .price-table tr:last-child {
+      border-bottom: 0;
+    }
+
+    .price-table th,
+    .price-table td {
+      padding: 16px 0;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .price-table th {
+      color: var(--mute);
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .price-table td {
+      color: var(--ink);
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .price-table-memory th {
+      width: 70%;
+    }
+
     .thermal-layout {
       display: grid;
       grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
@@ -769,12 +980,14 @@
 
       .quick-specs-inner,
       .dark-tiles,
-      .capacity-grid {
+      .capacity-grid,
+      .price-summary {
         grid-template-columns: repeat(2, 1fr);
       }
 
       .tech-grid,
-      .service-grid {
+      .service-grid,
+      .price-grid {
         grid-template-columns: 1fr 1fr;
       }
 
@@ -880,6 +1093,7 @@
       .spec-panel,
       .tech-card,
       .capacity-card,
+      .price-card,
       .service-item,
       .dark-tile,
       .thermal-copy,
@@ -899,9 +1113,21 @@
       .tech-grid,
       .dark-tiles,
       .capacity-grid,
+      .price-summary,
+      .price-grid,
       .service-grid,
       .capacity-detail {
         grid-template-columns: 1fr;
+      }
+
+      .price-card-wide {
+        grid-column: auto;
+      }
+
+      .price-card-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: var(--space-sm);
       }
 
       .capacity-detail div,
@@ -938,12 +1164,13 @@
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a href="#performance">读写性能</a>
+        <a href="#pricing">最新报价</a>
         <a href="#endurance">稳定耐用</a>
         <a href="#capacity">容量选择</a>
         <a href="#specs">接口散热</a>
         <a href="#service">质保服务</a>
       </nav>
-      <a class="button button-primary" href="#capacity">选择容量</a>
+      <a class="button button-primary" href="#pricing">查看报价</a>
     </div>
   </header>
 
@@ -951,19 +1178,19 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div>
-          <p class="eyebrow">PCIe 4.0 NVMe Solid State Drive</p>
-          <h1 id="hero-title">SAMSWEET NVMe，把等待压缩到毫秒。</h1>
-          <p class="hero-lead">面向游戏主机、创作者工作站与高性能笔记本，提供高速顺序读写、稳定温控和覆盖主流装机需求的容量矩阵。</p>
+          <p class="eyebrow">SAMSWEET | 20 years SSD Factory</p>
+          <h1 id="hero-title">SAMSWEET SSD 官方报价与产品中心。</h1>
+          <p class="hero-lead">2026年6月12日更新，覆盖 PCIE、2.5 SATA、M.2 NGFF、mSATA SSD 与 DDR 内存，为渠道采购、批量装机和售后备货提供清晰参考。</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#performance">查看性能</a>
-            <a class="button button-outline-dark" href="#specs">接口规格</a>
+            <a class="button button-primary" href="#pricing">查看 6月12日报价</a>
+            <a class="button button-outline-dark" href="#capacity">按容量选择</a>
           </div>
         </div>
-        <div class="hero-media" aria-label="SAMSWEET NVMe SSD 产品渲染">
-          <img src="assets/samsweet-nvme-hero.png" alt="黑色 SAMSWEET NVMe M.2 固态硬盘产品渲染，带绿色与蓝色性能灯带">
+        <div class="hero-media" aria-label="SAMSWEET SSD 产品展示">
+          <img src="assets/samsweet-nvme-hero.png?v=2026.06.13.1" alt="SAMSWEET M.2 固态硬盘产品展示图">
           <div class="product-badge" aria-label="产品规格摘要">
-            <span>NVMe 1.4 / M.2 2280</span>
-            <strong>Gen4 x4 Performance</strong>
+            <span>All new SSD</span>
+            <strong>Official Price List</strong>
           </div>
         </div>
       </div>
@@ -972,29 +1199,121 @@
     <section class="quick-specs" aria-label="关键规格">
       <div class="quick-specs-inner">
         <div class="spec-stat">
-          <strong>7,450</strong>
-          <span>MB/s 级顺序读取</span>
+          <strong>RMB 128</strong>
+          <span>PCIE 128GB 起</span>
         </div>
         <div class="spec-stat">
-          <strong>6,800</strong>
-          <span>MB/s 级顺序写入</span>
+          <strong>RMB 85</strong>
+          <span>SATA / NGFF 128GB 起</span>
         </div>
         <div class="spec-stat">
-          <strong>4TB</strong>
-          <span>最高容量选择</span>
+          <strong>1TB</strong>
+          <span>SSD 最高报价容量</span>
         </div>
         <div class="spec-stat">
-          <strong>5年</strong>
-          <span>有限质保服务</span>
+          <strong>RMB 1</strong>
+          <span>每个包装费用</span>
         </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="pricing" aria-labelledby="pricing-title">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2 id="pricing-title">2026年6月12日 SAMSWEET 官方报价。</h2>
+          <p class="section-copy">SAMSWEET 专注 SSD 产品制造与供应。以下为全新 SSD 与内存人民币报价，包装费用另计 RMB 1 / 个。</p>
+        </div>
+
+        <div class="price-summary" aria-label="报价摘要">
+          <div><span>PCIE 128GB</span><strong>RMB 128</strong></div>
+          <div><span>SATA 128GB</span><strong>RMB 85</strong></div>
+          <div><span>DDR4 8GB 2400</span><strong>RMB 138</strong></div>
+          <div><span>报价日期</span><strong>2026.06.12</strong></div>
+        </div>
+
+        <div class="price-grid">
+          <article class="price-card">
+            <div class="price-card-head">
+              <h3>PCIE SSD</h3>
+              <span>All new SSD</span>
+            </div>
+            <table class="price-table">
+              <tbody>
+                <tr><th scope="row">128GB</th><td>RMB 128</td></tr>
+                <tr><th scope="row">256GB</th><td>RMB 215</td></tr>
+                <tr><th scope="row">512GB</th><td>RMB 375</td></tr>
+                <tr><th scope="row">1TB</th><td>RMB 600</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="price-card">
+            <div class="price-card-head">
+              <h3>2.5 SATA SSD</h3>
+              <span>SATA 3.0 / 6.0Gbps</span>
+            </div>
+            <table class="price-table">
+              <tbody>
+                <tr><th scope="row">128GB</th><td>RMB 85</td></tr>
+                <tr><th scope="row">256GB</th><td>RMB 145</td></tr>
+                <tr><th scope="row">512GB</th><td>RMB 260</td></tr>
+                <tr><th scope="row">1TB</th><td>RMB 520</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="price-card">
+            <div class="price-card-head">
+              <h3>M.2 NGFF SSD</h3>
+              <span>SATA interface</span>
+            </div>
+            <table class="price-table">
+              <tbody>
+                <tr><th scope="row">128GB</th><td>RMB 85</td></tr>
+                <tr><th scope="row">256GB</th><td>RMB 145</td></tr>
+                <tr><th scope="row">512GB</th><td>RMB 260</td></tr>
+                <tr><th scope="row">1TB</th><td>RMB 522</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="price-card">
+            <div class="price-card-head">
+              <h3>mSATA SSD</h3>
+              <span>Compact SATA</span>
+            </div>
+            <table class="price-table">
+              <tbody>
+                <tr><th scope="row">128GB</th><td>RMB 85</td></tr>
+                <tr><th scope="row">256GB</th><td>RMB 145</td></tr>
+                <tr><th scope="row">512GB</th><td>RMB 263</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="price-card price-card-wide">
+            <div class="price-card-head">
+              <h3>DDR Memory</h3>
+              <span>Memory quotation</span>
+            </div>
+            <table class="price-table price-table-memory">
+              <tbody>
+                <tr><th scope="row">DDR4 8GB 2400</th><td>RMB 138</td></tr>
+                <tr><th scope="row">DDR4 16GB 2666</th><td>RMB 345</td></tr>
+                <tr><th scope="row">DDR3 8GB 1600</th><td>RMB 65</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+        <p class="note">* 报价为 2026年6月12日提供；包装费用 RMB 1 / 个，最终成交以确认订单为准。</p>
       </div>
     </section>
 
     <section class="section" id="performance" aria-labelledby="performance-title">
       <div class="section-inner">
         <div class="section-head">
-          <h2 id="performance-title">高速读写，为大型文件和高帧率游戏留足带宽。</h2>
-          <p class="section-copy">SAMSWEET NVMe 系列采用 PCIe Gen4 x4 通道与 NVMe 协议，让系统启动、项目加载、素材缓存和大型游戏转场都保持干净利落。</p>
+          <h2 id="performance-title">稳定高速，满足日常办公与高效装机需求。</h2>
+          <p class="section-copy">SAMSWEET SSD 覆盖 PCIE、SATA 与 M.2 等主流接口，面向系统升级、办公设备、游戏主机和批量部署提供可靠存储方案。</p>
         </div>
 
         <div class="performance-grid">
@@ -1035,8 +1354,8 @@
     <section class="section section-dark" id="endurance" aria-labelledby="endurance-title">
       <div class="section-inner">
         <div class="section-head">
-          <h2 id="endurance-title">稳定耐用，持续高负载也能稳住节奏。</h2>
-          <p class="section-copy">从错误校正到磨损均衡，SAMSWEET 将关键可靠性能力放在固件层持续运行，减少长时间写入和频繁读写带来的性能波动。</p>
+          <h2 id="endurance-title">严选颗粒与固件校验，保障长期稳定使用。</h2>
+          <p class="section-copy">SAMSWEET 从原料筛选、生产测试到出货检查建立质量控制流程，帮助客户获得一致、可追踪的产品体验。</p>
         </div>
 
         <div class="dark-tiles">
@@ -1067,30 +1386,30 @@
     <section class="section section-soft" id="capacity" aria-labelledby="capacity-title">
       <div class="section-inner">
         <div class="section-head">
-          <h2 id="capacity-title">从系统盘到素材库，容量按真实工作流选择。</h2>
-          <p class="section-copy">容量越大，可用缓存空间和长期写入余量通常越充裕。选择一档容量，查看更适合的使用场景。</p>
+          <h2 id="capacity-title">按 128GB 到 1TB，快速匹配采购容量。</h2>
+          <p class="section-copy">选择一档容量，查看对应 PCIE 与 SATA 系列报价，便于按设备类型、预算和采购数量组合下单。</p>
         </div>
 
         <div class="capacity-grid" role="group" aria-label="容量选择">
-          <button class="capacity-card" type="button" aria-pressed="false" data-capacity="512GB" data-scenario="系统盘 / 轻量办公" data-endurance="入门级 TBW" data-fit="笔记本升级">
+          <button class="capacity-card" type="button" aria-pressed="false" data-capacity="128GB" data-scenario="PCIE RMB 128 / SATA RMB 85" data-fit="旧机升级 / 系统修复">
+            <h3>128GB</h3>
+            <p>适合入门系统盘、售后备货与基础办公设备升级。</p>
+            <span class="capacity-meta">From RMB 85</span>
+          </button>
+          <button class="capacity-card" type="button" aria-pressed="false" data-capacity="256GB" data-scenario="PCIE RMB 215 / SATA RMB 145" data-fit="办公升级 / 渠道常备">
+            <h3>256GB</h3>
+            <p>适合日常办公、常用软件安装和高周转装机需求。</p>
+            <span class="capacity-meta">From RMB 145</span>
+          </button>
+          <button class="capacity-card" type="button" aria-pressed="false" data-capacity="512GB" data-scenario="PCIE RMB 375 / SATA RMB 260" data-fit="主流装机 / 批量采购">
             <h3>512GB</h3>
-            <p>适合系统盘、常用软件和轻量游戏库，升级旧设备时更具性价比。</p>
-            <span class="capacity-meta">Entry</span>
+            <p>覆盖主流系统盘和办公数据盘，是批量装机与替换升级的稳妥容量。</p>
+            <span class="capacity-meta">From RMB 260</span>
           </button>
-          <button class="capacity-card" type="button" aria-pressed="true" data-capacity="1TB" data-scenario="主力系统盘 / 游戏盘" data-endurance="均衡 TBW" data-fit="主流装机">
+          <button class="capacity-card" type="button" aria-pressed="true" data-capacity="1TB" data-scenario="PCIE RMB 600 / SATA RMB 520 / NGFF RMB 522" data-fit="高容量办公 / 游戏盘">
             <h3>1TB</h3>
-            <p>覆盖系统、创作软件与多款 3A 游戏，是多数台式机和笔记本的主力选择。</p>
-            <span class="capacity-meta">Balanced</span>
-          </button>
-          <button class="capacity-card" type="button" aria-pressed="false" data-capacity="2TB" data-scenario="创作缓存 / 大型游戏库" data-endurance="高写入余量" data-fit="创作者工作站">
-            <h3>2TB</h3>
-            <p>适合 4K 视频缓存、虚拟机、多项目并行和大型游戏库常驻。</p>
-            <span class="capacity-meta">Creator</span>
-          </button>
-          <button class="capacity-card" type="button" aria-pressed="false" data-capacity="4TB" data-scenario="素材库 / 长期项目盘" data-endurance="旗舰级余量" data-fit="专业存储">
-            <h3>4TB</h3>
-            <p>面向高容量素材归档、专业项目库和少盘位高密度装机。</p>
-            <span class="capacity-meta">Max</span>
+            <p>适合更大容量的系统盘、游戏盘和办公电脑升级方案。</p>
+            <span class="capacity-meta">From RMB 520</span>
           </button>
         </div>
 
@@ -1100,12 +1419,12 @@
             <strong id="selected-capacity">1TB</strong>
           </div>
           <div>
-            <span>推荐场景</span>
-            <strong id="selected-scenario">主力系统盘 / 游戏盘</strong>
+            <span>当前报价</span>
+            <strong id="selected-scenario">PCIE RMB 600 / SATA RMB 520 / NGFF RMB 522</strong>
           </div>
           <div>
             <span>装机定位</span>
-            <strong id="selected-fit">主流装机</strong>
+            <strong id="selected-fit">高容量办公 / 游戏盘</strong>
           </div>
         </div>
       </div>
@@ -1114,22 +1433,22 @@
     <section class="section" id="specs" aria-labelledby="specs-title">
       <div class="section-inner">
         <div class="section-head">
-          <h2 id="specs-title">接口规格清晰，装机前就知道是否匹配。</h2>
-          <p class="section-copy">标准 M.2 2280 尺寸、PCIe Gen4 x4 通道，向下兼容 PCIe Gen3 平台；搭配主板散热片或自带散热方案，可覆盖多数高性能设备。</p>
+          <h2 id="specs-title">接口规格清晰，便于采购前确认兼容性。</h2>
+          <p class="section-copy">页面列出 PCIE、2.5 SATA、M.2 NGFF 与 mSATA 等主流产品线，方便按设备接口和容量需求选择对应型号。</p>
         </div>
 
         <div class="tech-grid">
           <article class="tech-card">
-            <h3>PCIe Gen4 x4</h3>
-            <p>四通道高带宽接口，适合追求高速载入、素材缓存和大文件传输的主机平台。</p>
+            <h3>PCIE SSD</h3>
+            <p>适合需要更高读写性能的台式机、笔记本和高性能升级场景。</p>
           </article>
           <article class="tech-card">
-            <h3>M.2 2280</h3>
-            <p>主流 22 × 80 mm 规格，可适配多数台式机主板、笔记本与外置 NVMe 硬盘盒。</p>
+            <h3>2.5 SATA / M.2 NGFF</h3>
+            <p>覆盖常见老设备升级、办公电脑替换和批量维护需求。</p>
           </article>
           <article class="tech-card">
-            <h3>NVMe 1.4</h3>
-            <p>更高效的队列处理与低延迟路径，让多任务读写下的响应保持稳定。</p>
+            <h3>mSATA / DDR Memory</h3>
+            <p>补充小型设备存储与内存升级选择，便于一站式采购。</p>
           </article>
         </div>
       </div>
@@ -1174,8 +1493,8 @@
     <section class="section section-soft" id="service" aria-labelledby="service-title">
       <div class="section-inner">
         <div class="section-head">
-          <h2 id="service-title">质保服务覆盖关键周期，购买之后也有响应。</h2>
-          <p class="section-copy">SAMSWEET 提供覆盖装机、迁移、检测与售后换新的服务路径，让硬件升级更可预期。</p>
+          <h2 id="service-title">从产品咨询到售后支持，服务流程清晰可追踪。</h2>
+          <p class="section-copy">SAMSWEET 为客户提供选型建议、采购沟通、产品检测与售后响应支持，让批量采购和长期合作更稳定。</p>
         </div>
 
         <div class="service-grid">
@@ -1185,7 +1504,7 @@
           </article>
           <article class="service-item">
             <h3>装机兼容指导</h3>
-            <p>围绕接口、散热片高度、主板插槽和系统迁移提供清晰的安装前确认项。</p>
+            <p>围绕接口类型、容量选择、设备适配和系统迁移提供清晰的安装前确认项。</p>
           </article>
           <article class="service-item">
             <h3>快速售后流程</h3>
@@ -1195,12 +1514,12 @@
 
         <div class="cta-band">
           <div>
-            <h2>为下一台高性能设备选择 SAMSWEET NVMe。</h2>
-            <p>从 512GB 到 4TB，按容量、接口和散热空间选择适合你的 SSD。</p>
+            <h2>按 2026年6月12日报价选择 SAMSWEET。</h2>
+            <p>从 128GB 到 1TB，按接口、容量和包装数量快速核算采购成本，并确认适合的产品组合。</p>
           </div>
-          <a class="button button-primary" href="#capacity">开始选择</a>
+          <a class="button button-primary" href="#pricing">查看报价表</a>
         </div>
-        <p class="note">质保年限、TBW、兼容性和性能数据以具体销售型号、包装标识与官方技术文档为准。</p>
+        <p class="note">质保年限、TBW、兼容性和性能数据以具体销售型号、包装标识与官方技术文档为准；包装费用 RMB 1 / 个。</p>
       </div>
     </section>
   </main>
@@ -1213,6 +1532,7 @@
       </div>
       <div class="footer-col">
         <h3>产品</h3>
+        <a href="#pricing">2026年6月12日报价</a>
         <a href="#performance">NVMe 高速读写</a>
         <a href="#capacity">容量选择</a>
         <a href="#specs">接口规格</a>
